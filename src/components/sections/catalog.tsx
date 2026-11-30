@@ -22,7 +22,9 @@ function applyFilters(kind: KindFilter, series: LampSeries | "all", length: Leng
   )
   if (sort === "default") return filtered
   const dir = sort === "asc" ? 1 : -1
-  return [...filtered].sort((a, b) => (startPrice(a) - startPrice(b)) * dir)
+  // price-on-request models go last either way
+  const key = (p: Product) => (p.onRequest ? Number.MAX_SAFE_INTEGER : startPrice(p) * dir)
+  return [...filtered].sort((a, b) => key(a) - key(b))
 }
 
 export function Catalog() {

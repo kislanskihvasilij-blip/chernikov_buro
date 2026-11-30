@@ -166,7 +166,7 @@ export function ScatterGallery() {
         <div className="absolute inset-x-3 top-[calc(var(--header-h)-28px)] bottom-3 flex flex-col md:inset-x-10 md:bottom-8">
           <div data-board className="pointer-events-none absolute inset-0 rounded-2xl border bg-card/60 shadow-warm" />
           <div data-board className="relative flex items-center justify-between gap-4 px-3 py-3 md:px-6 md:py-5">
-            <p className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">Коллекция · 30 моделей</p>
+            <p className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">Коллекция · 32 модели</p>
             <button
               type="button"
               onClick={() => scrollTo("#catalog")}

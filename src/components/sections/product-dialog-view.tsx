@@ -11,10 +11,12 @@ import {
   editionTitle,
   findProduct,
   isEditionAvailable,
+  photoCount,
   productImage,
   type EditionKey,
   type Product,
 } from "@/data/products"
+import { MAX_HREF } from "@/data/site"
 import { buildProductQuestion, whatsappHref } from "@/lib/leads"
 import { useRequest } from "@/lib/request-store"
 import { cn, formatPrice } from "@/lib/utils"
@@ -45,7 +47,8 @@ function sizeLine(product: Product): string | null {
 
 function ProductDetails({ product, onAdded }: { product: Product; onAdded: () => void }) {
   const [edition, setEdition] = React.useState<EditionKey | null>(defaultEdition(product))
-  const [photo, setPhoto] = React.useState<1 | 2>(1)
+  const [photo, setPhoto] = React.useState(1)
+  const photos = Array.from({ length: photoCount(product) }, (_, i) => i + 1)
   const { add } = useRequest()
   const price = editionPrice(product, edition)
   const size = sizeLine(product)
@@ -53,36 +56,35 @@ function ProductDetails({ product, onAdded }: { product: Product; onAdded: () =>
 
   return (
     <div className="grid md:grid-cols-[1.05fr_1fr]">
-      {/* square frame: square photos show whole, portrait lamp shots keep their canopy */}
+      {/* square frame; contain keeps every photo whole, portrait shots included */}
       <div className="relative bg-muted md:sticky md:top-0 md:self-start">
         <div className="relative aspect-square">
-          {([1, 2] as const).map((n) => (
-            <img
-              key={n}
-              src={productImage(product.slug, n, "sm")}
-              srcSet={`${productImage(product.slug, n, "sm")} 600w, ${productImage(product.slug, n, "lg")} 1200w`}
-              sizes="(max-width: 767px) 100vw, 540px"
-              alt={n === 1 ? product.title : `${product.title} — в интерьере`}
-              style={{ objectPosition: PHOTO_FOCUS }}
-              className={cn("absolute inset-0 h-full w-full object-cover transition-opacity duration-500", photo === n ? "opacity-100" : "opacity-0")}
-            />
-          ))}
-          <div className="absolute bottom-4 left-4 flex gap-2">
-            {([1, 2] as const).map((n) => (
+          <img
+            key={photo}
+            src={productImage(product.slug, photo, "sm")}
+            srcSet={`${productImage(product.slug, photo, "sm")} 600w, ${productImage(product.slug, photo, "lg")} 1200w`}
+            sizes="(max-width: 767px) 100vw, 540px"
+            alt={photo === 1 ? product.title : `${product.title} — фото ${photo}`}
+            className="absolute inset-0 h-full w-full animate-in object-contain duration-500 fade-in"
+          />
+          {photos.length > 1 && (
+          <div className="no-scrollbar absolute inset-x-4 bottom-4 flex gap-2 overflow-x-auto">
+            {photos.map((n) => (
               <button
                 key={n}
                 type="button"
                 onClick={() => setPhoto(n)}
                 aria-label={`Фото ${n}`}
                 className={cn(
-                  "size-14 cursor-pointer overflow-hidden rounded-md border-2 bg-card transition",
+                  "size-14 shrink-0 cursor-pointer overflow-hidden rounded-md border-2 bg-card transition",
                   photo === n ? "border-card shadow-lg" : "border-transparent opacity-70 hover:opacity-100"
                 )}
               >
-                <img src={productImage(product.slug, n)} alt="" style={{ objectPosition: PHOTO_FOCUS }} className="h-full w-full object-cover" />
+                <img src={productImage(product.slug, n)} alt="" loading="lazy" style={{ objectPosition: PHOTO_FOCUS }} className="h-full w-full object-cover" />
               </button>
             ))}
           </div>
+          )}
         </div>
       </div>
 
@@ -113,7 +115,7 @@ function ProductDetails({ product, onAdded }: { product: Product; onAdded: () =>
           </dl>
         )}
 
-        {product.kind === "lamp" && (
+        {product.kind === "lamp" && !product.onRequest && (
           <fieldset className="space-y-2">
             <legend className="mb-2 font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">Комплектация</legend>
             {EDITIONS.map((e) => {
@@ -144,6 +146,21 @@ function ProductDetails({ product, onAdded }: { product: Product; onAdded: () =>
         )}
 
         <div className="mt-auto space-y-3 border-t pt-5">
+          {product.onRequest ? (
+            <>
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-sm text-muted-foreground">Стоимость</span>
+                <span className="font-mono text-lg font-medium">по запросу</span>
+              </div>
+              <Button variant="ember" size="lg" className="w-full" asChild>
+                <a href={MAX_HREF} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle /> Уточнить стоимость
+                </a>
+              </Button>
+              <p className="text-xs text-muted-foreground">Откроется чат в MAX: расскажите о размере и пожеланиях, рассчитаем стоимость.</p>
+            </>
+          ) : (
+            <>
           <div className="flex items-baseline justify-between gap-4">
             <span className="text-sm text-muted-foreground">Стоимость</span>
             <span key={price} className="animate-in font-mono text-2xl font-medium duration-300 fade-in slide-in-from-bottom-1">
@@ -168,6 +185,8 @@ function ProductDetails({ product, onAdded }: { product: Product; onAdded: () =>
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">Сроки изготовления и доставку уточним при подтверждении заказа.</p>
+            </>
+          )}
         </div>
       </div>
     </div>

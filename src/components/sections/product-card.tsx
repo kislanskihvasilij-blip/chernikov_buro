@@ -3,7 +3,7 @@ import { Check, Plus } from "lucide-react"
 
 import { GlowCard } from "@/components/ui/glow-card"
 import { PhotoReveal } from "@/components/ui/photo-reveal"
-import { PHOTO_FOCUS, defaultEdition, productImage, startPrice, type Product } from "@/data/products"
+import { PHOTO_FOCUS, defaultEdition, photoCount, productImage, startPrice, type Product } from "@/data/products"
 import { useRequest } from "@/lib/request-store"
 import { cn, formatPrice } from "@/lib/utils"
 import { useOpenProduct } from "./product-dialog"
@@ -37,7 +37,7 @@ export function ProductCard({ product, index }: ProductCardProps) {
       <GlowCard className="rounded-lg">
         <PhotoReveal
           src={productImage(product.slug, 1)}
-          hoverSrc={productImage(product.slug, 2)}
+          hoverSrc={photoCount(product) > 1 ? productImage(product.slug, 2) : undefined}
           alt={product.title}
           rotate={tilt}
           delay={(index % 4) * 90}
@@ -51,7 +51,7 @@ export function ProductCard({ product, index }: ProductCardProps) {
             {product.baseSoldOut && <Badge>под заказ</Badge>}
           </div>
           <span className="pointer-events-none absolute right-3 bottom-3 translate-y-2 rounded-md bg-night/80 px-3 py-1.5 text-xs font-semibold text-on-night opacity-0 backdrop-blur transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-            {isLamp ? "Выбрать комплектацию" : "Подробнее"}
+            {product.onRequest ? "Уточнить стоимость" : isLamp ? "Выбрать комплектацию" : "Подробнее"}
           </span>
         </PhotoReveal>
         <button
@@ -60,6 +60,7 @@ export function ProductCard({ product, index }: ProductCardProps) {
           className="absolute inset-0 z-[3] cursor-pointer rounded-lg focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none"
           aria-label={`${product.title}, ${product.type} — открыть карточку`}
         />
+        {!product.onRequest && (
         <button
           type="button"
           onClick={handleQuickAdd}
@@ -71,6 +72,7 @@ export function ProductCard({ product, index }: ProductCardProps) {
         >
           {justAdded ? <Check className="size-4" /> : <Plus className="size-4" />}
         </button>
+        )}
       </GlowCard>
 
       <div className="mt-3 flex flex-col gap-1.5 sm:mt-4 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
@@ -82,8 +84,14 @@ export function ProductCard({ product, index }: ProductCardProps) {
           </p>
         </div>
         <p className="font-mono text-[13px] font-medium sm:shrink-0 sm:pt-0.5 sm:text-[14px]">
-          {isLamp && <span className="text-muted-foreground">от </span>}
-          {formatPrice(startPrice(product))}
+          {product.onRequest ? (
+            <span className="text-muted-foreground">по запросу</span>
+          ) : (
+            <>
+              {isLamp && <span className="text-muted-foreground">от </span>}
+              {formatPrice(startPrice(product))}
+            </>
+          )}
         </p>
       </div>
     </article>
