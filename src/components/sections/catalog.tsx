@@ -51,7 +51,7 @@ export function Catalog() {
           </p>
         </div>
 
-        <div className="sticky top-0 z-20 -mx-5 mt-12 border-b bg-background/85 px-5 py-3 backdrop-blur-xl md:-mx-10 md:px-10">
+        <div id="catalog-products" className="sticky top-0 z-20 -mx-5 mt-12 border-b bg-background/85 px-5 py-3 backdrop-blur-xl md:-mx-10 md:px-10">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <Segmented
               label="Тип"

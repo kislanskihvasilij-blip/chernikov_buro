@@ -26,7 +26,6 @@ interface Shot {
   aspect: number
   alt: string
   desktop: Pose
-  mobile: Pose
 }
 
 const PORTRAIT = 1179 / 1766
@@ -38,26 +37,22 @@ const productShot = (slug: string, n: 1 | 2) => ({
 
 // only photos where the whole product is in frame
 const SHOTS: readonly Shot[] = [
-  { slug: "mid-century-dub-800", ...productShot("mid-century-dub-800", 1), aspect: PORTRAIT, alt: "Светильник Mid Century Дуб-800", desktop: { x: 0.88, y: 0.27, w: 0.09, r: 6 }, mobile: { x: 0.84, y: 0.22, w: 0.24, r: 6 } },
-  { slug: "aalto", ...productShot("aalto", 2), aspect: 1, alt: "Столик Аалто у дивана", desktop: { x: 0.13, y: 0.3, w: 0.13, r: -7 }, mobile: { x: 0.2, y: 0.2, w: 0.32, r: -7 } },
-  { slug: "vertikal", src: asset("brand/interior-vertikal.webp"), aspect: 1.5, alt: "Стеллаж Вертикаль в спальне", desktop: { x: 0.34, y: 0.14, w: 0.15, r: 3 }, mobile: { x: 0.5, y: 0.08, w: 0.42, r: 3 } },
-  { slug: "balans", ...productShot("balans", 1), aspect: 1, alt: "Кресло Баланс", desktop: { x: 0.63, y: 0.13, w: 0.11, r: -4 }, mobile: { x: 0.78, y: 0.83, w: 0.3, r: -6 } },
-  { slug: "lam", ...productShot("lam", 1), aspect: 1, alt: "Стул Лам у стола", desktop: { x: 0.27, y: 0.8, w: 0.11, r: 5 }, mobile: { x: 0.22, y: 0.82, w: 0.28, r: 5 } },
-  { slug: "osnova-600", ...productShot("osnova-600", 2), aspect: 1, alt: "Стол Основа 600 с книгами", desktop: { x: 0.72, y: 0.83, w: 0.11, r: -6 }, mobile: { x: 0.9, y: 0.6, w: 0.22, r: 8 } },
-  { slug: "sloi", ...productShot("sloi", 1), aspect: 1, alt: "Стол Слой в гостиной", desktop: { x: 0.93, y: 0.66, w: 0.1, r: 8 }, mobile: { x: 0.12, y: 0.6, w: 0.22, r: -4 } },
-  { slug: "oro", ...productShot("oro", 1), aspect: 1, alt: "Стеллаж Оро в спальне", desktop: { x: 0.07, y: 0.68, w: 0.09, r: -4 }, mobile: { x: 0.5, y: 0.95, w: 0.22, r: 3 } },
-  { slug: "simplex-black-1000", ...productShot("simplex-black-1000", 1), aspect: PORTRAIT, alt: "Чёрный светильник Simplex Black-1000", desktop: { x: 0.5, y: 0.9, w: 0.07, r: -3 }, mobile: { x: 0.88, y: 0.4, w: 0.18, r: 5 } },
+  { slug: "mid-century-dub-800", ...productShot("mid-century-dub-800", 1), aspect: PORTRAIT, alt: "Светильник Mid Century Дуб-800", desktop: { x: 0.88, y: 0.27, w: 0.09, r: 6 } },
+  { slug: "aalto", ...productShot("aalto", 2), aspect: 1, alt: "Столик Аалто у дивана", desktop: { x: 0.13, y: 0.3, w: 0.13, r: -7 } },
+  { slug: "vertikal", src: asset("brand/interior-vertikal.webp"), aspect: 1.5, alt: "Стеллаж Вертикаль в спальне", desktop: { x: 0.34, y: 0.14, w: 0.15, r: 3 } },
+  { slug: "balans", ...productShot("balans", 1), aspect: 1, alt: "Кресло Баланс", desktop: { x: 0.63, y: 0.13, w: 0.11, r: -4 } },
+  { slug: "lam", ...productShot("lam", 1), aspect: 1, alt: "Стул Лам у стола", desktop: { x: 0.27, y: 0.8, w: 0.11, r: 5 } },
+  { slug: "osnova-600", ...productShot("osnova-600", 2), aspect: 1, alt: "Стол Основа 600 с книгами", desktop: { x: 0.72, y: 0.83, w: 0.11, r: -6 } },
+  { slug: "sloi", ...productShot("sloi", 1), aspect: 1, alt: "Стол Слой в гостиной", desktop: { x: 0.93, y: 0.66, w: 0.1, r: 8 } },
+  { slug: "oro", ...productShot("oro", 1), aspect: 1, alt: "Стеллаж Оро в спальне", desktop: { x: 0.07, y: 0.68, w: 0.09, r: -4 } },
+  { slug: "simplex-black-1000", ...productShot("simplex-black-1000", 1), aspect: PORTRAIT, alt: "Чёрный светильник Simplex Black-1000", desktop: { x: 0.5, y: 0.9, w: 0.07, r: -3 } },
 ]
 
 const ASPECTS = SHOTS.map((s) => s.aspect)
-const ROWS = {
-  desktop: [[0, 1, 2, 3], [4, 5, 6, 7, 8]],
-  mobile: [[0, 1], [2, 3], [4, 5, 6], [7, 8]],
-} as const
-const CHROME: Record<"desktop" | "mobile", FrameChrome> = {
-  desktop: { gap: 12, pad: 5, caption: 34 },
-  mobile: { gap: 8, pad: 4, caption: 26 },
-}
+const ROWS = [[0, 1, 2, 3], [4, 5, 6, 7, 8]]
+const CHROME: FrameChrome = { gap: 12, pad: 5, caption: 34 }
+/** frame shape per photo on phones, so the whole product stays in view */
+const ASPECT_CLASS = (aspect: number) => (aspect === 1 ? "aspect-square" : aspect > 1 ? "aspect-[3/2]" : "aspect-[1179/1766]")
 
 export function ScatterGallery() {
   const sectionRef = React.useRef<HTMLElement>(null)
@@ -90,25 +85,25 @@ export function ScatterGallery() {
       const cards = gsap.utils.toArray<HTMLElement>("[data-card]", stage)
       const mm = gsap.matchMedia()
 
-      // matchMedia only runs the setup when at least one condition matches, so pair mobile with desktop
-      mm.add({ isMobile: "(max-width: 767px)", isDesktop: "(min-width: 768px)", reduce: "(prefers-reduced-motion: reduce)" }, (ctx) => {
-        const { isMobile, reduce } = ctx.conditions as { isMobile: boolean; reduce: boolean }
-        const chrome = CHROME[isMobile ? "mobile" : "desktop"]
-        stage.style.setProperty("--pad", `${chrome.pad}px`)
-        stage.style.setProperty("--cap", `${chrome.caption}px`)
+      // the scatter runs on desktop only; phones get the static board below
+      mm.add({ isDesktop: "(min-width: 768px)", reduce: "(prefers-reduced-motion: reduce)" }, (ctx) => {
+        const { isDesktop, reduce } = ctx.conditions as { isDesktop: boolean; reduce: boolean }
+        if (!isDesktop) return
+        stage.style.setProperty("--pad", `${CHROME.pad}px`)
+        stage.style.setProperty("--cap", `${CHROME.caption}px`)
 
         // each card's final frame comes from the justified layout; the scroll only animates transforms
         const place = () => {
           const sb = stage.getBoundingClientRect()
           const ab = area.getBoundingClientRect()
-          const rects = justifiedRows({ x: ab.left - sb.left, y: ab.top - sb.top, w: ab.width, h: ab.height }, ROWS[isMobile ? "mobile" : "desktop"], ASPECTS, chrome)
+          const rects = justifiedRows({ x: ab.left - sb.left, y: ab.top - sb.top, w: ab.width, h: ab.height }, ROWS, ASPECTS, CHROME)
           cards.forEach((card, i) => {
             const r = rects[i]
             gsap.set(card, r ? { display: "block", left: r.x, top: r.y, width: r.w, height: r.h } : { display: "none" })
           })
         }
         const scatter = (i: number) => {
-          const pose = isMobile ? SHOTS[i].mobile : SHOTS[i].desktop
+          const pose = SHOTS[i].desktop
           const card = cards[i]
           const w = card.offsetWidth || 1
           const h = card.offsetHeight || 1
@@ -166,8 +161,8 @@ export function ScatterGallery() {
   )
 
   return (
-    <section ref={sectionRef} id="interiors" aria-labelledby="interiors-title" className="relative h-[290vh]">
-      <div ref={stageRef} className="group/stage sticky top-0 h-[100svh] overflow-hidden">
+    <section ref={sectionRef} id="interiors" aria-labelledby="interiors-title" className="relative md:h-[290vh]">
+      <div ref={stageRef} className="group/stage sticky top-0 hidden h-[100svh] overflow-hidden md:block">
         <div className="absolute inset-x-3 top-[calc(var(--header-h)-28px)] bottom-3 flex flex-col md:inset-x-10 md:bottom-8">
           <div data-board className="pointer-events-none absolute inset-0 rounded-2xl border bg-card/60 shadow-warm" />
           <div data-board className="relative flex items-center justify-between gap-4 px-3 py-3 md:px-6 md:py-5">
@@ -213,7 +208,7 @@ export function ScatterGallery() {
                   <PhotoReveal
                     src={shot.src}
                     srcSet={shot.srcSet}
-                    sizes="(max-width: 767px) 50vw, 32vw"
+                    sizes="32vw"
                     alt={shot.alt}
                     shown={shown}
                     delay={i * 110}
@@ -230,6 +225,40 @@ export function ScatterGallery() {
             </div>
           )
         })}
+      </div>
+
+      <div className="px-5 py-20 md:hidden">
+        <p className="eyebrow mb-5 text-muted-foreground">Интерьеры</p>
+        <h2 className="text-[clamp(32px,9vw,44px)] leading-[1] font-medium tracking-[-0.04em]">
+          Дерево и свет
+          <br />
+          <span className="font-serif font-normal text-primary italic">в живых интерьерах</span>
+        </h2>
+        <div className="mt-10 columns-2 gap-3">
+          {SHOTS.map((shot, i) => {
+            const product = findProduct(shot.slug)
+            return (
+              <button
+                key={shot.slug}
+                type="button"
+                onClick={() => openProduct(shot.slug)}
+                className="mb-3 flex w-full cursor-pointer break-inside-avoid flex-col rounded-xl bg-card p-1 text-left shadow-warm"
+                aria-label={product ? `${product.title} — подробнее` : shot.alt}
+              >
+                <PhotoReveal src={shot.src} srcSet={shot.srcSet} sizes="50vw" alt={shot.alt} delay={(i % 2) * 90} className={`w-full rounded-lg ${ASPECT_CLASS(shot.aspect)}`} />
+                {product && (
+                  <span className="flex w-full items-center justify-between gap-2 px-1 py-2 text-[12px]">
+                    <span className="truncate font-semibold">{product.title}</span>
+                    <span className="shrink-0 font-mono text-muted-foreground">{formatPrice(startPrice(product))}</span>
+                  </span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+        <button type="button" onClick={() => scrollTo("#catalog-products")} className="mt-4 inline-flex cursor-pointer items-center gap-2 text-sm font-semibold transition hover:text-primary">
+          Весь каталог <ArrowRight className="size-4" />
+        </button>
       </div>
     </section>
   )
