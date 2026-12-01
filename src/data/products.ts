@@ -67,7 +67,7 @@ export const PRODUCTS: readonly Product[] = [
   // the live card lists 1000x64x64 mm for this 800 model (copied from Simplex) — size left out until confirmed
   lamp("rounded-plywood-800", "Rounded Plywood 800", "Rounded", "Фанера", 800, [21500, 25000, 25000, 30000], { weightG: 1800 }),
   {
-    slug: "kvadrat", title: "Квадрат", type: LAMP, kind: "lamp", prices: { base: 0 }, onRequest: true, photos: 7,
+    slug: "mid-century-square", title: "Mid Century Square", type: "Подвесной светильник", kind: "lamp", series: "Mid Century", prices: { base: 0 }, onRequest: true, photos: 7,
     description: "Подвесной квадратный светильник из дерева с мягким светом по всему контуру. Размер и комплектацию подберём под ваш интерьер, стоимость рассчитаем индивидуально.",
   },
   lamp("simplex-plywood-1000", "Simplex Plywood 1000", "Simplex", "Фанера", 1000, [20000, 22500, 24000, 25000], { size: { l: 1000, w: 64, h: 64 }, weightG: 1800, photos: 7 }),
@@ -76,7 +76,7 @@ export const PRODUCTS: readonly Product[] = [
     description: "Лёгкий самосборный стул из экологичной фанеры, в котором конструкция становится частью дизайна. Ритм деревянных планок создаёт комфортную посадку и визуальную лёгкость, а сборка без лишних элементов делает его удобным в использовании и транспортировке.",
   },
   {
-    slug: "pegboard", title: "Индивидуальный пегборд", type: "Пегборд", kind: "furniture", prices: { base: 0 }, onRequest: true, photos: 1,
+    slug: "pegboard", title: "Индивидуальный пегборд", type: "Пегборд", kind: "furniture", prices: { base: 0 }, onRequest: true, photos: 4,
     description: "Перфорированная панель из фанеры с полками и штырями, которые легко переставлять. Размер и набор полок сделаем под ваше пространство, стоимость рассчитаем индивидуально.",
   },
   lamp("mid-century-black-800", "Mid Century Black-800", "Mid Century", "Шпон дуба · чёрный", 800, [25000, 28000, 30000, 35000], { size: { l: 800, w: 86, h: 86 }, weightG: 3700, description: VENEER_LAMP }),

@@ -32,7 +32,7 @@ DISK_EXTRA = {
     "simplex-plywood-800": [5215, 5220, 5225, 5231, 5236],
 }
 # square lamp: chat photos; the first two (white background) become the square card pictures
-SQUARE = {"slug": "kvadrat", "card": ["44.webp", "47.webp"], "extra": ["43.webp", "45.webp", "48.webp", "50.webp", "46.webp"]}
+SQUARE = {"slug": "mid-century-square", "card": ["44.webp", "47.webp"], "extra": ["43.webp", "45.webp", "48.webp", "50.webp", "46.webp"]}
 
 
 def save(im, slug, n):
