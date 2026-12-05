@@ -38,6 +38,7 @@ export interface NavLink {
 export const NAV_PAGES: readonly NavLink[] = [
   { label: "Светильники", href: "/svetilniki/" },
   { label: "Мебель", href: "/mebel/" },
+  { label: "Подбор света", href: "/podbor/" },
   { label: "Индивидуальные заказы", href: "/zakazy/" },
   { label: "Материалы", href: "/materialy/" },
   { label: "Мастерская", href: "/masterskaya/" },

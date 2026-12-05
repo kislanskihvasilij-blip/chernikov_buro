@@ -1,5 +1,4 @@
 import { PageHeading, PageSections, PageShell } from "@/components/page-shell"
-import { Quiz } from "@/components/sections/quiz"
 import { QuizCta } from "@/components/quiz-cta"
 import { ProductCard } from "@/components/sections/product-card"
 import { PRODUCTS, type ProductKind } from "@/data/products"
@@ -10,7 +9,7 @@ import type { Crumb } from "@/lib/seo"
 export default function CategoryPage({ kind, page, crumbs }: { kind: ProductKind; page: PageContent; crumbs: readonly Crumb[] }) {
   const items = PRODUCTS.filter((p) => p.kind === kind)
   return (
-    <PageShell crumbs={crumbs} after={kind === "lamp" ? <Quiz /> : undefined}>
+    <PageShell crumbs={crumbs}>
       <PageHeading title={page.h1} intro={page.intro} />
       {kind === "lamp" && (
         <div className="-mt-4 mb-10 md:-mt-8 md:mb-14">

@@ -33,6 +33,8 @@ export interface PageSection {
   /** markdown */
   body: string
   image?: string
+  /** alt text of the picture; the heading is used when empty */
+  imageAlt?: string
 }
 
 export interface PageContent {

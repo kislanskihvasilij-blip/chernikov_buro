@@ -17,7 +17,7 @@ const STEP_ANIMATION = "animate-[quiz-in_0.45s_cubic-bezier(0.22,1,0.36,1)_both]
 const ROW =
   "group flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 border-b px-1 py-4 text-left text-[clamp(19px,2.2vw,30px)] leading-tight tracking-[-0.02em] transition-colors duration-300 hover:bg-muted/70 hover:px-4 focus-visible:bg-muted/70 focus-visible:outline-none md:py-5"
 
-/** «Подбор света»: a step-by-step quiz that ends in a recommendation and a lead form. */
+/** «Подбор света»: a step-by-step quiz that ends in a recommendation and a lead form. Lives on /podbor/ under the page H1. */
 export function Quiz() {
   const [step, setStep] = React.useState(0)
   const [answers, setAnswers] = React.useState<QuizAnswers>({})
@@ -47,15 +47,9 @@ export function Quiz() {
   }
 
   return (
-    <section ref={rootRef} id="podbor" aria-labelledby="podbor-title" className="scroll-mt-4 border-t px-5 py-24 md:px-10 md:py-32">
-      <div className="mx-auto max-w-[1100px]">
-        <p className="eyebrow mb-6 text-muted-foreground">Подбор света</p>
-        <h2 id="podbor-title" className="max-w-3xl text-[clamp(30px,4vw,58px)] leading-[1.02] font-medium tracking-[-0.04em]">
-          Подберём живой свет <span className="font-serif font-normal text-primary italic">из дерева</span> под ваше пространство
-        </h2>
-        <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground">{TOTAL} вопросов — и мы подскажем модель и комплектацию.</p>
-
-        <div className="mt-10 md:mt-14">
+    <section ref={rootRef} id="podbor" aria-label="Подбор света" className="scroll-mt-4">
+      <div className="max-w-[900px]">
+        <div>
           <div className="mb-6 flex items-center justify-between gap-4 font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase">
             {done ? <span>Готово</span> : <span aria-live="polite">Вопрос {step + 1} из {TOTAL}</span>}
             {step > 0 && (

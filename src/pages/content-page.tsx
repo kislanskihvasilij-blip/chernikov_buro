@@ -15,7 +15,10 @@ export default function ContentPage({ page, crumbs }: { page: PageContent; crumb
               <h2 className="mb-4 text-[clamp(24px,2.6vw,36px)] leading-[1.1] font-medium tracking-[-0.03em]">{s.heading}</h2>
               <Markdown source={s.body} />
             </div>
-            {s.image && <img src={s.image} alt={s.heading} loading="lazy" className="w-full rounded-lg" />}
+            {s.image && (
+              // the first picture opens the page: it comes first on phones too and is not lazy
+              <img src={s.image} alt={s.imageAlt || s.heading} loading={i === 0 ? "eager" : "lazy"} className={i === 0 ? "w-full rounded-lg max-md:order-first" : "w-full rounded-lg"} />
+            )}
           </section>
         ))}
       </div>

@@ -27,10 +27,13 @@ export function Statement() {
         </div>
         <div className="lg:col-span-3 lg:pt-28">
           <PhotoReveal
-            src={asset("brand/assembly.webp")}
-            alt="Мастер бюро собирает светильник"
+            src={asset("brand/master-at-work.webp")}
+            srcSet={`${asset("brand/master-at-work-sm.webp")} 480w, ${asset("brand/master-at-work.webp")} 854w`}
+            sizes="(min-width: 1024px) 300px, 80vw"
+            alt="Мастер Черников Бюро собирает светильник из дуба в мастерской"
+            position="50% 25%"
             rotate={-4}
-            className="aspect-[589/641] w-full rounded-lg border-[6px] border-card shadow-warm lg:mx-auto lg:max-w-[300px]"
+            className="aspect-[4/5] w-full rounded-lg border-[6px] border-card shadow-warm lg:mx-auto lg:max-w-[300px]"
           />
           <p className="mt-4 font-mono lg:mx-auto lg:max-w-[300px] text-[11px] tracking-[0.12em] text-muted-foreground uppercase">
             Сами проектируем и сами собираем каждый светильник

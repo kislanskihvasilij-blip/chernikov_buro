@@ -81,10 +81,10 @@ export function SiteHeader() {
         </a>
 
         <nav aria-label="Основная навигация" className="hidden xl:block">
-          <ul className="flex items-center gap-6">
+          <ul className="flex items-center gap-5">
             {NAV_PAGES.map((link) => (
               <li key={link.href}>
-                <a href={link.href} onClick={go(link.href)} className="relative text-[13.5px] font-medium opacity-75 transition-opacity after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:opacity-100 hover:after:origin-left hover:after:scale-x-100">
+                <a href={link.href} onClick={go(link.href)} className="relative text-[13.5px] whitespace-nowrap font-medium opacity-75 transition-opacity after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:opacity-100 hover:after:origin-left hover:after:scale-x-100">
                   {link.label}
                 </a>
               </li>

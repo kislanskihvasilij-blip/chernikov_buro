@@ -119,6 +119,7 @@ collections:
               - { name: heading, label: "Заголовок", widget: string }
               - { name: body, label: "Текст", widget: markdown }
               - { name: image, label: "Картинка", widget: image, required: false }
+              - { name: imageAlt, label: "Описание картинки (alt)", widget: string, required: false }
       - { name: masterskaya, label: "Мастерская", file: content/pages/masterskaya.json, format: json, fields: *page_fields }
       - { name: svetilniki, label: "Светильники (категория)", file: content/pages/svetilniki.json, format: json, fields: *page_fields }
       - { name: mebel, label: "Мебель (категория)", file: content/pages/mebel.json, format: json, fields: *page_fields }

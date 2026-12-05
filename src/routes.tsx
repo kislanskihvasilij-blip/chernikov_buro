@@ -23,6 +23,7 @@ const HomePage = React.lazy(() => import("@/pages/home"))
 const CategoryPage = React.lazy(() => import("@/pages/category"))
 const ProductPage = React.lazy(() => import("@/pages/product"))
 const ContentPage = React.lazy(() => import("@/pages/content-page"))
+const QuizPage = React.lazy(() => import("@/pages/quiz-page"))
 const ContactsPage = React.lazy(() => import("@/pages/contacts"))
 const OrdersPage = React.lazy(() => import("@/pages/orders").then((m) => ({ default: m.OrdersPage })))
 const OrderPage = React.lazy(() => import("@/pages/orders").then((m) => ({ default: m.OrderPage })))
@@ -81,6 +82,7 @@ function buildRoutes(): RouteDef[] {
   const blogCrumbs = [HOME, { name: "Блог", path: "/blog/" }]
   const materialsCrumbs = [HOME, { name: "Материалы", path: "/materialy/" }]
   const workshopCrumbs = [HOME, { name: "Мастерская", path: "/masterskaya/" }]
+  const quizCrumbs = [HOME, { name: "Подбор света", path: "/podbor/" }]
   const contactsCrumbs = [HOME, { name: "Контакты", path: "/kontakty/" }]
 
   const routes: RouteDef[] = [
@@ -96,6 +98,15 @@ function buildRoutes(): RouteDef[] {
     },
     { path: "/svetilniki/", element: <CategoryPage kind="lamp" page={getPage("svetilniki")} crumbs={lampsCrumbs} />, meta: pageMeta("svetilniki", lampsCrumbs) },
     { path: "/mebel/", element: <CategoryPage kind="furniture" page={getPage("mebel")} crumbs={furnitureCrumbs} />, meta: pageMeta("mebel", furnitureCrumbs) },
+    {
+      path: "/podbor/",
+      element: <QuizPage crumbs={quizCrumbs} />,
+      meta: {
+        title: `Подбор света из дерева онлайн | ${SITE_NAME}`,
+        description: "Ответьте на несколько вопросов о комнате и стиле — подскажем модель светильника из дерева и комплектацию. Мастерская в Краснодаре.",
+        jsonLd: [breadcrumbLd(quizCrumbs)],
+      },
+    },
     { path: "/materialy/", element: <ContentPage page={getPage("materialy")} crumbs={materialsCrumbs} />, meta: pageMeta("materialy", materialsCrumbs) },
     { path: "/masterskaya/", element: <ContentPage page={getPage("masterskaya")} crumbs={workshopCrumbs} />, meta: pageMeta("masterskaya", workshopCrumbs) },
     { path: "/zakazy/", element: <OrdersPage page={getPage("zakazy")} crumbs={ordersCrumbs} />, meta: pageMeta("zakazy", ordersCrumbs) },
