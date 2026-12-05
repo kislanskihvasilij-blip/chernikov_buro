@@ -28,7 +28,7 @@ export const QUIZ_STEPS: readonly QuizStep[] = [
     options: ["Да", "Нет"],
     hint: "Пульт входит в комплект светильника, а в старшей комплектации свет можно включать голосом через умный дом с Алисой.",
   },
-  { id: "material", question: "Какой материал вам ближе?", options: ["Фанера", "Шпон дуба", "Чёрный", "Пока не знаю"] },
+  { id: "material", question: "Какой материал вам ближе?", options: ["Фанера", "Шпон дуба", "Пока не знаю"] },
   { id: "color", question: "Какой цвет или оттенок?", options: ["Натуральный светлый", "Тёмный дуб", "Чёрный", "Не знаю"] },
   {
     id: "size",
@@ -67,7 +67,6 @@ function score(p: Product, a: QuizAnswers): number | null {
 
   if (a.material === "Фанера" && finish.startsWith("фанера")) points += 3
   if (a.material === "Шпон дуба" && finish.startsWith("шпон дуба")) points += 3
-  if (a.material === "Чёрный" && black) points += 3
 
   const dark = finish.includes("тон 63")
   const natural = finish !== "" && !black && !dark
