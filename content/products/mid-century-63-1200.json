@@ -1,0 +1,22 @@
+{
+  "slug": "mid-century-63-1200",
+  "title": "Mid Century 63-1200",
+  "type": "Потолочный светильник",
+  "kind": "lamp",
+  "series": "Mid Century",
+  "finish": "Шпон дуба · тон 63",
+  "lengthMm": 1200,
+  "prices": {
+    "base": 0
+  },
+  "baseSoldOut": true,
+  "size": {
+    "l": 1200,
+    "w": 86,
+    "h": 86
+  },
+  "weightG": 4600,
+  "description": "Светильник из МДФ в натуральном шпоне дуба. Покрытие — натуральное масло. В комплекте пульт для быстрого доступа к основным функциям.",
+  "onRequest": true,
+  "order": 70
+}

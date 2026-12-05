@@ -7,6 +7,7 @@ import { GlowField } from "@/components/ui/glow-field"
 import { Input, Textarea } from "@/components/ui/input"
 import { CONTACTS, LEGAL, MAX_HREF, SOCIALS } from "@/data/site"
 import { buildLeadMessage, isValidPhone, mailtoHref, sendLead, whatsappHref, type Lead } from "@/lib/leads"
+import { reachGoal } from "@/lib/metrika"
 import { useRequest } from "@/lib/request-store"
 import { formatPrice } from "@/lib/utils"
 
@@ -41,6 +42,7 @@ export function Contact() {
     const sent = await sendLead(lead, website)
     setStatus(sent ? "sent" : "failed")
     if (!sent) return
+    reachGoal("lead_submit")
     clear()
     setName("")
     setPhone("")

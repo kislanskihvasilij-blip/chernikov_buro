@@ -1,0 +1,21 @@
+{
+  "slug": "mid-century-black-1200",
+  "title": "Mid Century Black-1200",
+  "type": "Потолочный светильник",
+  "kind": "lamp",
+  "series": "Mid Century",
+  "finish": "Шпон дуба · чёрный",
+  "lengthMm": 1200,
+  "prices": {
+    "base": 0
+  },
+  "size": {
+    "l": 1200,
+    "w": 86,
+    "h": 86
+  },
+  "weightG": 4600,
+  "description": "Светильник из МДФ в натуральном шпоне дуба. Покрытие — натуральное масло. В комплекте пульт для быстрого доступа к основным функциям.",
+  "onRequest": true,
+  "order": 290
+}

@@ -1,4 +1,6 @@
-const ORIGIN = "https://xn----btbblpmtkdmh8e2e.xn--p1ai"
+/** The one place that names the site's address: canonical, og:url, JSON-LD and sitemap all derive from it. */
+export const SITE_ORIGIN = "https://черников-бюро.рф"
+export const SITE_NAME = "Черников Бюро"
 
 export const CONTACTS = {
   phoneDisplay: "+7 961 535 39 55",
@@ -29,22 +31,33 @@ export const SOCIALS: readonly Social[] = [
 
 export interface NavLink {
   label: string
-  href: `#${string}`
+  href: string
 }
 
-export const NAV: readonly NavLink[] = [
-  { label: "Каталог", href: "#catalog" },
-  { label: "Интерьеры", href: "#interiors" },
-  { label: "Умный свет", href: "#light" },
-  { label: "О нас", href: "#about" },
-  { label: "Как заказать", href: "#process" },
-  { label: "Контакты", href: "#contact" },
+/** Site sections: real pages (full page loads). */
+export const NAV_PAGES: readonly NavLink[] = [
+  { label: "Светильники", href: "/svetilniki/" },
+  { label: "Мебель", href: "/mebel/" },
+  { label: "Индивидуальные заказы", href: "/zakazy/" },
+  { label: "Материалы", href: "/materialy/" },
+  { label: "Мастерская", href: "/masterskaya/" },
+  { label: "Блог", href: "/blog/" },
+  { label: "Контакты", href: "/kontakty/" },
+]
+
+/** Sections of the home page; `/#id` works from any page. */
+export const NAV_ANCHORS: readonly NavLink[] = [
+  { label: "Каталог", href: "/#catalog" },
+  { label: "Интерьеры", href: "/#interiors" },
+  { label: "Умный свет", href: "/#light" },
+  { label: "О нас", href: "/#about" },
+  { label: "Как заказать", href: "/#process" },
 ]
 
 export const DOCUMENTS = [
-  { title: "Инструкция по установке", href: `${ORIGIN}/page96895356.html` },
-  { title: "Руководство по эксплуатации", href: `${ORIGIN}/page97904946.html` },
-  { title: "Сертификат соответствия", href: `${ORIGIN}/page98717036.html` },
+  { title: "Инструкция по установке", href: "/page96895356.html" },
+  { title: "Руководство по эксплуатации", href: "/page97904946.html" },
+  { title: "Сертификат соответствия", href: "/page98717036.html" },
 ] as const
 
 export const PARTNERS = [
@@ -57,6 +70,6 @@ export const LEGAL = {
   owner: "ИП Вербицкая И. И.",
   inn: "262902377718",
   ogrnip: "324237500196416",
-  privacyHref: `${ORIGIN}/privacy_policy`,
-  personalDataHref: `${ORIGIN}/page258051709.html`,
+  privacyHref: "/privacy_policy/",
+  personalDataHref: "/page258051709.html",
 } as const

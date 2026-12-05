@@ -8,6 +8,8 @@ const LenisContext = React.createContext<Lenis | null>(null)
 /** How long a link like /#catalog waits for its lazily loaded section before giving up. */
 const HASH_WAIT_MS = 8000
 const HASH_SETTLE_MS = 100
+/** Extra jumps to a /#section target while a prerendered page finishes hydrating and loading. */
+const HASH_RETRY_MS = [150, 500, 1200, 2500]
 
 /**
  * Sections below the hero load lazily, so the browser finds nothing to land on for /#catalog.
@@ -36,8 +38,18 @@ function scrollToInitialHash(lenis: Lenis | null): () => void {
   }
   const found = find()
   if (found) {
+    // Prerendered pages already contain the target, but sections still hydrate and images still
+    // load after the first jump and move it. Jump again as the layout settles, until the visitor scrolls.
+    let moved = false
+    const onUserScroll = () => (moved = true)
+    const events = ["wheel", "touchstart", "keydown"] as const
+    events.forEach((name) => window.addEventListener(name, onUserScroll, { passive: true, once: true }))
     jump(found)
-    return () => {}
+    const timers = HASH_RETRY_MS.map((ms) => window.setTimeout(() => !moved && jump(found), ms))
+    return () => {
+      timers.forEach(window.clearTimeout)
+      events.forEach((name) => window.removeEventListener(name, onUserScroll))
+    }
   }
   const observer = new MutationObserver(() => {
     const el = find()
@@ -94,6 +106,11 @@ export function useScrollTo(): (target: string, offset?: number) => void {
   const lenis = useLenis()
   return React.useCallback(
     (target: string, offset = 0) => {
+      // the section lives on the home page: from any other page go there instead
+      if (!document.querySelector(target)) {
+        window.location.assign(`/${target}`)
+        return
+      }
       if (lenis) {
         lenis.scrollTo(target, { offset, duration: 1.4 })
         return
@@ -101,5 +118,27 @@ export function useScrollTo(): (target: string, offset?: number) => void {
       document.querySelector(target)?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" })
     },
     [lenis]
+  )
+}
+
+/**
+ * Click handler factory for site links. `/#catalog` glides to the section when the home page is
+ * already open; everywhere else the link is left alone and loads the page normally.
+ */
+export function useNavClick(): (href: string, after?: () => void) => (e: React.MouseEvent) => void {
+  const scrollTo = useScrollTo()
+  return React.useCallback(
+    (href, after) => (e) => {
+      after?.()
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || window.location.pathname !== "/") return
+      if (href === "/") {
+        e.preventDefault()
+        scrollTo("#top")
+      } else if (href.startsWith("/#")) {
+        e.preventDefault()
+        scrollTo(href.slice(1))
+      }
+    },
+    [scrollTo]
   )
 }

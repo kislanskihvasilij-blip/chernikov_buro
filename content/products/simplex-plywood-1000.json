@@ -1,0 +1,22 @@
+{
+  "slug": "simplex-plywood-1000",
+  "title": "Simplex Plywood 1000",
+  "type": "Потолочный светильник",
+  "kind": "lamp",
+  "series": "Simplex",
+  "finish": "Фанера",
+  "lengthMm": 1000,
+  "prices": {
+    "base": 0
+  },
+  "size": {
+    "l": 1000,
+    "w": 64,
+    "h": 64
+  },
+  "weightG": 1800,
+  "description": "Светильник из фанеры. Покрытие — натуральное масло. В комплекте пульт для быстрого доступа к основным функциям.",
+  "photos": 7,
+  "onRequest": true,
+  "order": 30
+}

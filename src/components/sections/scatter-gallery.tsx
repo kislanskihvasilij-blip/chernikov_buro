@@ -217,7 +217,7 @@ export function ScatterGallery() {
                   {product && (
                     <span data-caption className="flex h-[var(--cap)] w-full shrink-0 items-center justify-between gap-2 px-1 text-[11px] md:text-[13px]">
                       <span className="truncate font-semibold">{product.title}</span>
-                      <span className="hidden shrink-0 font-mono text-muted-foreground sm:inline">{formatPrice(startPrice(product))}</span>
+                      {!product.onRequest && <span className="hidden shrink-0 font-mono text-muted-foreground sm:inline">{formatPrice(startPrice(product))}</span>}
                     </span>
                   )}
                 </button>
@@ -249,7 +249,7 @@ export function ScatterGallery() {
                 {product && (
                   <span className="flex w-full items-center justify-between gap-2 px-1 py-2 text-[12px]">
                     <span className="truncate font-semibold">{product.title}</span>
-                    <span className="shrink-0 font-mono text-muted-foreground">{formatPrice(startPrice(product))}</span>
+                    {!product.onRequest && <span className="shrink-0 font-mono text-muted-foreground">{formatPrice(startPrice(product))}</span>}
                   </span>
                 )}
               </button>

@@ -12,6 +12,7 @@ import {
   findProduct,
   isEditionAvailable,
   photoCount,
+  productHref,
   productImage,
   type EditionKey,
   type Product,
@@ -96,6 +97,9 @@ function ProductDetails({ product, onAdded }: { product: Product; onAdded: () =>
           </p>
           <DialogTitle>{product.title}</DialogTitle>
           <DialogDescription>{product.description}</DialogDescription>
+          <a href={productHref(product.slug)} className="inline-block text-sm text-primary underline-offset-4 hover:underline">
+            Страница товара
+          </a>
         </div>
 
         {(size || product.weightG) && (
@@ -143,6 +147,19 @@ function ProductDetails({ product, onAdded }: { product: Product; onAdded: () =>
               )
             })}
           </fieldset>
+        )}
+
+        {product.kind === "lamp" && product.onRequest && (
+          <div>
+            <p className="mb-2 font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">Комплектации</p>
+            <ul className="space-y-1.5 text-sm">
+              {EDITIONS.map((e) => (
+                <li key={e.key}>
+                  <span className="font-semibold">{e.title}</span> <span className="text-muted-foreground">— {e.note}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
 
         <div className="mt-auto space-y-3 border-t pt-5">

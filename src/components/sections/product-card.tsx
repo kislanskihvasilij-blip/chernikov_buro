@@ -3,7 +3,7 @@ import { Check, Plus } from "lucide-react"
 
 import { GlowCard } from "@/components/ui/glow-card"
 import { PhotoReveal } from "@/components/ui/photo-reveal"
-import { PHOTO_FOCUS, defaultEdition, photoCount, productImage, startPrice, type Product } from "@/data/products"
+import { PHOTO_FOCUS, defaultEdition, photoCount, productHref, productImage, startPrice, type Product } from "@/data/products"
 import { useRequest } from "@/lib/request-store"
 import { cn, formatPrice } from "@/lib/utils"
 import { useOpenProduct } from "./product-dialog"
@@ -11,9 +11,11 @@ import { useOpenProduct } from "./product-dialog"
 interface ProductCardProps {
   product: Product
   index: number
+  /** category pages: the whole card is a link to the product page instead of opening the dialog */
+  linkMode?: boolean
 }
 
-export function ProductCard({ product, index }: ProductCardProps) {
+export function ProductCard({ product, index, linkMode = false }: ProductCardProps) {
   const openProduct = useOpenProduct()
   const { add } = useRequest()
   const [justAdded, setJustAdded] = React.useState(false)
@@ -54,12 +56,20 @@ export function ProductCard({ product, index }: ProductCardProps) {
             {product.onRequest ? "Уточнить стоимость" : isLamp ? "Выбрать комплектацию" : "Подробнее"}
           </span>
         </PhotoReveal>
-        <button
-          type="button"
-          onClick={() => openProduct(product.slug)}
-          className="absolute inset-0 z-[3] cursor-pointer rounded-lg focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none"
-          aria-label={`${product.title}, ${product.type} — открыть карточку`}
-        />
+        {linkMode ? (
+          <a
+            href={productHref(product.slug)}
+            className="absolute inset-0 z-[3] cursor-pointer rounded-lg focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none"
+            aria-label={`${product.title}, ${product.type} — страница товара`}
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => openProduct(product.slug)}
+            className="absolute inset-0 z-[3] cursor-pointer rounded-lg focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none"
+            aria-label={`${product.title}, ${product.type} — открыть карточку`}
+          />
+        )}
         {!product.onRequest && (
         <button
           type="button"
@@ -77,7 +87,11 @@ export function ProductCard({ product, index }: ProductCardProps) {
 
       <div className="mt-3 flex flex-col gap-1.5 sm:mt-4 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
         <div className="min-w-0">
-          <h3 className="font-serif text-[16px] leading-tight tracking-[-0.01em] sm:truncate sm:text-[19px]">{product.title}</h3>
+          <h3 className="font-serif text-[16px] leading-tight tracking-[-0.01em] sm:truncate sm:text-[19px]">
+            <a href={productHref(product.slug)} className="transition hover:text-primary">
+              {product.title}
+            </a>
+          </h3>
           <p className="mt-1 truncate font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
             {product.type}
             {product.finish ? ` · ${product.finish}` : ""}

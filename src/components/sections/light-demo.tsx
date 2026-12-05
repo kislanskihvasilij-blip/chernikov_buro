@@ -2,11 +2,8 @@ import * as React from "react"
 import { Lock, Mic, Power } from "lucide-react"
 
 import { GlowCard } from "@/components/ui/glow-card"
-import { EDITIONS, findProduct, type EditionKey } from "@/data/products"
-import { asset, cn, formatPrice } from "@/lib/utils"
-
-// the cheapest plywood lamp, so the first prices a visitor sees are the entry point (client request)
-const EXAMPLE = findProduct("simplex-plywood-800")
+import { EDITIONS, type EditionKey } from "@/data/products"
+import { asset, cn } from "@/lib/utils"
 
 const CAN_DIM: readonly EditionKey[] = ["dim", "dimWarm", "smart"]
 const CAN_WARM: readonly EditionKey[] = ["dimWarm", "smart"]
@@ -74,7 +71,6 @@ export function LightDemo() {
           <div role="radiogroup" aria-label="Комплектация" className="mt-9 space-y-2">
             {EDITIONS.map((e, i) => {
               const active = e.key === edition
-              const price = EXAMPLE?.prices[e.key]
               return (
                 <button
                   key={e.key}
@@ -92,12 +88,11 @@ export function LightDemo() {
                     <span className="block text-[15px] font-semibold">{e.title}</span>
                     <span className="block text-[13px] text-on-night/60">{e.note}</span>
                   </span>
-                  {price !== undefined && <span className="font-mono text-sm whitespace-nowrap text-on-night/80">{formatPrice(price)}</span>}
                 </button>
               )
             })}
           </div>
-          {EXAMPLE && <p className="mt-3 font-mono text-[11px] tracking-[0.08em] text-on-night-muted uppercase">Цены на примере {EXAMPLE.title}</p>}
+          <p className="mt-3 font-mono text-[11px] tracking-[0.08em] text-on-night-muted uppercase">Стоимость светильника зависит от длины и комплектации — уточняйте в MAX</p>
         </div>
 
         <GlowCard className="rounded-xl border border-on-night/10 bg-night-2 p-3 md:p-4">

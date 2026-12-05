@@ -3,9 +3,9 @@ import { Menu, ShoppingBag } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Logo } from "@/components/ui/logo"
-import { NAV } from "@/data/site"
+import { NAV_PAGES } from "@/data/site"
 import { useRequest } from "@/lib/request-store"
-import { useScrollTo } from "@/lib/smooth-scroll"
+import { useNavClick } from "@/lib/smooth-scroll"
 import { cn } from "@/lib/utils"
 
 const loadMobileMenu = () => import("./mobile-menu")
@@ -62,13 +62,8 @@ export function SiteHeader() {
   // the drawer chunk is fetched on first open and stays mounted for its close animation
   const [menuMounted, setMenuMounted] = React.useState(false)
   const { count, addedTick, setOpen } = useRequest()
-  const scrollTo = useScrollTo()
-
-  const go = (href: string) => (e: React.MouseEvent) => {
-    e.preventDefault()
-    setMenuOpen(false)
-    scrollTo(href)
-  }
+  const navClick = useNavClick()
+  const go = (href: string) => navClick(href, () => setMenuOpen(false))
 
   return (
     <header
@@ -81,13 +76,13 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-6 px-5 md:px-10">
-        <a href="#top" onClick={go("#top")} className="shrink-0" aria-label="Черников Бюро — наверх">
+        <a href="/" onClick={go("/")} className="shrink-0" aria-label="Черников Бюро — на главную">
           <Logo className="w-[150px] md:w-[172px]" />
         </a>
 
-        <nav aria-label="Основная навигация" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
-            {NAV.map((link) => (
+        <nav aria-label="Основная навигация" className="hidden xl:block">
+          <ul className="flex items-center gap-6">
+            {NAV_PAGES.map((link) => (
               <li key={link.href}>
                 <a href={link.href} onClick={go(link.href)} className="relative text-[13.5px] font-medium opacity-75 transition-opacity after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:opacity-100 hover:after:origin-left hover:after:scale-x-100">
                   {link.label}
@@ -112,7 +107,7 @@ export function SiteHeader() {
               {count}
             </span>
           </Button>
-          <Button variant={onDark ? "night" : "outline"} size="icon-sm" className="lg:hidden" onClick={() => {
+          <Button variant={onDark ? "night" : "outline"} size="icon-sm" className="xl:hidden" onClick={() => {
               setMenuMounted(true)
               setMenuOpen(true)
             }} aria-label="Открыть меню">

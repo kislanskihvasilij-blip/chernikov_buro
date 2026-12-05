@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { editionPrice, editionTitle, findProduct, type EditionKey, type Product } from "@/data/products"
 import type { LeadLine } from "@/lib/leads"
+import { reachGoal } from "@/lib/metrika"
 
 const STORAGE_KEY = "chernikov-request"
 
@@ -41,7 +42,7 @@ function readStored(): RequestItem[] {
     if (!Array.isArray(parsed)) return []
     return parsed.filter(
       (i): i is RequestItem =>
-        typeof i === "object" && i !== null && typeof i.slug === "string" && typeof i.qty === "number" && findProduct(i.slug) !== undefined
+        typeof i === "object" && i !== null && typeof i.slug === "string" && typeof i.qty === "number" && findProduct(i.slug) !== undefined && !findProduct(i.slug)?.onRequest
     )
   } catch {
     return []
@@ -51,17 +52,25 @@ function readStored(): RequestItem[] {
 const sameItem = (a: RequestItem, slug: string, edition: EditionKey | null) => a.slug === slug && a.edition === edition
 
 export function RequestProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = React.useState<RequestItem[]>(readStored)
+  // starts empty so the server HTML and the first client render match; the saved cart loads right after
+  const [items, setItems] = React.useState<RequestItem[]>([])
+  const [ready, setReady] = React.useState(false)
   const [isOpen, setOpen] = React.useState(false)
   const [addedTick, setAddedTick] = React.useState(0)
 
   React.useEffect(() => {
+    setItems(readStored())
+    setReady(true)
+  }, [])
+
+  React.useEffect(() => {
+    if (!ready) return
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
     } catch {
       // storage can be blocked (private mode): the request simply lives for this visit
     }
-  }, [items])
+  }, [items, ready])
 
   const add = React.useCallback((slug: string, edition: EditionKey | null) => {
     setItems((prev) =>
@@ -70,6 +79,7 @@ export function RequestProvider({ children }: { children: React.ReactNode }) {
         : [...prev, { slug, edition, qty: 1 }]
     )
     setAddedTick((t) => t + 1)
+    reachGoal("cart_add")
   }, [])
 
   const setQty = React.useCallback((slug: string, edition: EditionKey | null, qty: number) => {

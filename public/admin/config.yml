@@ -1,0 +1,127 @@
+# Decap CMS: edits are committed to the GitHub repo (branch main), Vercel then rebuilds the site.
+# Login goes through the OAuth functions api/auth.ts and api/callback.ts on the Vercel deployment.
+backend:
+  name: github
+  repo: kislanskihvasilij-blip/chernikov_buro
+  branch: main
+  base_url: https://chernikov-buro.vercel.app
+  auth_endpoint: api/auth
+
+locale: ru
+site_url: https://черников-бюро.рф
+display_url: https://черников-бюро.рф
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: products
+    label: Товары
+    label_singular: Товар
+    folder: content/products
+    extension: json
+    format: json
+    create: true
+    identifier_field: slug
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    summary: "{{title}} · {{type}}"
+    fields:
+      - { name: slug, label: "Адрес страницы (латиницей, не менять у существующих)", widget: string, pattern: ['^[a-z0-9-]+$', "Только маленькие латинские буквы, цифры и дефис"] }
+      - { name: title, label: "Название", widget: string }
+      - { name: type, label: "Тип (например «Стол круглый 700 мм»)", widget: string }
+      - { name: kind, label: "Раздел", widget: select, options: [{ label: Светильник, value: lamp }, { label: Мебель, value: furniture }] }
+      - { name: series, label: "Серия светильника", widget: select, required: false, options: ["Mid Century", "Simplex", "Rounded"] }
+      - { name: finish, label: "Материал и отделка", widget: string, required: false }
+      - { name: lengthMm, label: "Длина светильника", widget: select, required: false, options: [{ label: 800 мм, value: 800 }, { label: 1000 мм, value: 1000 }, { label: 1200 мм, value: 1200 }] }
+      - { name: onRequest, label: "Цена по запросу (кнопка «Уточнить стоимость» вместо цены)", widget: boolean, default: false, required: false }
+      - name: prices
+        label: Цены, ₽ (для товаров «по запросу» не заполнять)
+        widget: object
+        required: false
+        fields:
+          - { name: base, label: "Цена", widget: number, value_type: int, min: 0, default: 0, required: false }
+          - { name: dim, label: "С регулировкой яркости", widget: number, value_type: int, required: false }
+          - { name: dimWarm, label: "Яркость и теплота света", widget: number, value_type: int, required: false }
+          - { name: smart, label: "Умный дом · Алиса", widget: number, value_type: int, required: false }
+      - { name: baseSoldOut, label: "Базовой комплектации нет в наличии", widget: boolean, default: false, required: false }
+      - name: size
+        label: Размеры, мм
+        widget: object
+        required: false
+        fields:
+          - { name: l, label: "Длина", widget: number, value_type: int }
+          - { name: w, label: "Ширина", widget: number, value_type: int }
+          - { name: h, label: "Высота", widget: number, value_type: int }
+      - { name: weightG, label: "Вес, г", widget: number, value_type: int, required: false }
+      - { name: description, label: "Описание", widget: text }
+      - { name: photos, label: "Сколько фото лежит в public/products (файлы slug-1.webp, slug-2.webp…)", widget: number, value_type: int, required: false }
+      - { name: images, label: "Загруженные фото (если заполнено — заменяют фото из папки products)", widget: list, field: { name: image, label: "Фото", widget: image }, required: false }
+      - { name: order, label: "Порядок в каталоге (меньше — выше)", widget: number, value_type: int, default: 1000 }
+
+  - name: orders
+    label: Индивидуальные заказы
+    label_singular: Заказ
+    folder: content/orders
+    extension: json
+    format: json
+    create: true
+    identifier_field: slug
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    summary: "{{title}}"
+    fields:
+      - { name: slug, label: "Адрес страницы (латиницей)", widget: string, pattern: ['^[a-z0-9-]+$', "Только маленькие латинские буквы, цифры и дефис"] }
+      - { name: title, label: "Название", widget: string }
+      - { name: summary, label: "Коротко о задаче (для карточки в списке)", widget: text }
+      - { name: task, label: "Задача", widget: markdown }
+      - { name: solution, label: "Как мы решили", widget: markdown }
+      - { name: images, label: "Фото (первое — обложка)", widget: list, field: { name: image, label: "Фото", widget: image }, required: false }
+      - { name: order, label: "Порядок в списке (меньше — выше)", widget: number, value_type: int, default: 1000 }
+      - { name: draft, label: "Черновик (не публиковать на сайте)", widget: boolean, default: true }
+
+  - name: articles
+    label: Блог
+    label_singular: Статья
+    folder: content/articles
+    extension: json
+    format: json
+    create: true
+    identifier_field: slug
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}}"
+    fields:
+      - { name: slug, label: "Адрес страницы (латиницей)", widget: string, pattern: ['^[a-z0-9-]+$', "Только маленькие латинские буквы, цифры и дефис"] }
+      - { name: title, label: "Заголовок", widget: string }
+      - { name: description, label: "Описание для поиска (до 160 символов)", widget: text }
+      - { name: date, label: "Дата", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { name: cover, label: "Обложка", widget: image, required: false }
+      - { name: body, label: "Текст статьи", widget: markdown }
+      - { name: draft, label: "Черновик (не публиковать на сайте)", widget: boolean, default: true }
+
+  - name: pages
+    label: Страницы
+    files:
+      - name: materialy
+        label: Материалы
+        file: content/pages/materialy.json
+        format: json
+        fields: &page_fields
+          - { name: title, label: "Заголовок вкладки браузера (до 60 символов)", widget: string }
+          - { name: description, label: "Описание для поиска (до 160 символов)", widget: text }
+          - { name: h1, label: "Заголовок на странице (H1)", widget: string }
+          - { name: intro, label: "Вступление", widget: text }
+          - name: sections
+            label: Разделы
+            widget: list
+            required: false
+            fields:
+              - { name: heading, label: "Заголовок", widget: string }
+              - { name: body, label: "Текст", widget: markdown }
+              - { name: image, label: "Картинка", widget: image, required: false }
+      - { name: masterskaya, label: "Мастерская", file: content/pages/masterskaya.json, format: json, fields: *page_fields }
+      - { name: svetilniki, label: "Светильники (категория)", file: content/pages/svetilniki.json, format: json, fields: *page_fields }
+      - { name: mebel, label: "Мебель (категория)", file: content/pages/mebel.json, format: json, fields: *page_fields }
+      - { name: zakazy, label: "Индивидуальные заказы (список)", file: content/pages/zakazy.json, format: json, fields: *page_fields }
+      - { name: blog, label: "Блог (список)", file: content/pages/blog.json, format: json, fields: *page_fields }
+      - { name: kontakty, label: "Контакты", file: content/pages/kontakty.json, format: json, fields: *page_fields }

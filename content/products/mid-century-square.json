@@ -1,0 +1,14 @@
+{
+  "slug": "mid-century-square",
+  "title": "Mid Century Square",
+  "type": "Подвесной светильник",
+  "kind": "lamp",
+  "series": "Mid Century",
+  "prices": {
+    "base": 0
+  },
+  "description": "Подвесной квадратный светильник из дерева с мягким светом по всему контуру. Размер и комплектацию подберём под ваш интерьер, стоимость рассчитаем индивидуально.",
+  "photos": 7,
+  "onRequest": true,
+  "order": 20
+}

@@ -9,3 +9,4 @@ dist
 
 # full-size originals downloaded from the live store; the site uses public/products/*.webp
 source-photos/
+dist-ssr

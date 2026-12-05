@@ -1,0 +1,22 @@
+{
+  "slug": "mid-century-plywood-800",
+  "title": "Mid Century Plywood 800",
+  "type": "Потолочный светильник",
+  "kind": "lamp",
+  "series": "Mid Century",
+  "finish": "Фанера",
+  "lengthMm": 800,
+  "prices": {
+    "base": 0
+  },
+  "size": {
+    "l": 800,
+    "w": 86,
+    "h": 86
+  },
+  "weightG": 1700,
+  "description": "Светильник из фанеры. Покрытие — натуральное масло. В комплекте пульт для быстрого доступа к основным функциям.",
+  "photos": 6,
+  "onRequest": true,
+  "order": 230
+}

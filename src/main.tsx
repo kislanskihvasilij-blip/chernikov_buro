@@ -1,7 +1,9 @@
 import { StrictMode } from "react"
-import { createRoot } from "react-dom/client"
+import { createRoot, hydrateRoot } from "react-dom/client"
 
 import App from "./App"
+import { matchRoute } from "./routes"
+import { trackMaxClicks } from "@/lib/metrika"
 import "./index.css"
 
 // After an upload the script files get new names; a page opened from an older copy cannot find
@@ -21,8 +23,14 @@ window.addEventListener("vite:preloadError", (event) => {
 const root = document.getElementById("root")
 if (!root) throw new Error("#root is missing from index.html")
 
-createRoot(root).render(
+trackMaxClicks()
+
+const app = (
   <StrictMode>
-    <App />
+    <App route={matchRoute(window.location.pathname)} />
   </StrictMode>
 )
+
+// built pages ship with their HTML (see scripts/prerender.mjs); the dev server starts empty
+if (root.hasChildNodes()) hydrateRoot(root, app)
+else createRoot(root).render(app)

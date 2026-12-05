@@ -1,5 +1,5 @@
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
-import { CONTACTS, NAV, SOCIALS } from "@/data/site"
+import { CONTACTS, NAV_ANCHORS, NAV_PAGES, SOCIALS } from "@/data/site"
 
 interface MobileMenuProps {
   open: boolean
@@ -14,11 +14,20 @@ export default function MobileMenu({ open, onOpenChange, onNavigate }: MobileMen
       <SheetContent className="bg-night text-on-night">
         <SheetTitle className="sr-only">Меню</SheetTitle>
         <SheetDescription className="sr-only">Разделы сайта и контакты</SheetDescription>
-        <div className="flex h-full flex-col px-6 pt-20 pb-8">
+        <div className="flex h-full flex-col overflow-y-auto px-6 pt-20 pb-8">
           <ul className="space-y-1">
-            {NAV.map((link, i) => (
-              <li key={link.href} className="animate-in fade-in slide-in-from-right-4 fill-mode-both" style={{ animationDelay: `${80 + i * 50}ms` }}>
-                <a href={link.href} onClick={onNavigate(link.href)} className="block py-2 font-serif text-3xl tracking-[-0.02em] transition hover:text-glow-soft">
+            {NAV_PAGES.map((link, i) => (
+              <li key={link.href} className="animate-in fade-in slide-in-from-right-4 fill-mode-both" style={{ animationDelay: `${60 + i * 40}ms` }}>
+                <a href={link.href} onClick={onNavigate(link.href)} className="block py-1.5 font-serif text-[26px] tracking-[-0.02em] transition hover:text-glow-soft">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 border-t border-on-night/10 pt-4 font-mono text-[11px] tracking-[0.12em] text-on-night-muted uppercase">
+            {NAV_ANCHORS.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} onClick={onNavigate(link.href)} className="transition hover:text-glow-soft">
                   {link.label}
                 </a>
               </li>
