@@ -14,6 +14,8 @@ const MAX_BODY_BYTES = 20000;
 const MAX_NAME_BYTES = 200;
 const MAX_COMMENT_BYTES = 4000;
 const MAX_ITEMS = 50;
+const MAX_QUIZ_ANSWERS = 12;
+const MAX_QUIZ_BYTES = 200;
 const RATE_LIMIT = 5;
 const RATE_WINDOW_SECONDS = 600;
 
@@ -90,6 +92,27 @@ function itemLines($items): ?array
     return $lines;
 }
 
+/** @return string[]|null lines for the e-mail (empty when there is no quiz), or null when malformed */
+function quizLines($quiz): ?array
+{
+    if ($quiz === null) {
+        return [];
+    }
+    if (!is_array($quiz) || count($quiz) > MAX_QUIZ_ANSWERS) {
+        return null;
+    }
+    $lines = [];
+    foreach ($quiz as $row) {
+        $question = is_array($row) ? cleanLine($row['question'] ?? null, MAX_QUIZ_BYTES) : '';
+        $answer = is_array($row) ? cleanLine($row['answer'] ?? null, MAX_QUIZ_BYTES) : '';
+        if ($question === '' || $answer === '') {
+            return null;
+        }
+        $lines[] = "• {$question} — {$answer}";
+    }
+    return $lines;
+}
+
 /** Fixed-window limit per visitor, kept in the host's temp folder. */
 function isRateLimited(string $ip): bool
 {
@@ -149,14 +172,18 @@ $name = cleanLine($data['name'] ?? null, MAX_NAME_BYTES);
 $phone = cleanLine($data['phone'] ?? null, 40);
 $comment = cleanText($data['comment'] ?? '', MAX_COMMENT_BYTES);
 $items = itemLines($data['items'] ?? null);
+$quiz = quizLines($data['quiz'] ?? null);
 
-if (preg_match('/^.{2,}$/su', $name) !== 1 || !isValidPhone($phone) || $items === null || ($data['consent'] ?? false) !== true) {
+if (preg_match('/^.{2,}$/su', $name) !== 1 || !isValidPhone($phone) || $items === null || $quiz === null || ($data['consent'] ?? false) !== true) {
     respond(422, 'invalid_lead');
 }
 
 $lines = ['Заявка с сайта Черников Бюро', '', "Имя: {$name}", "Телефон: {$phone}"];
 if ($items) {
     array_push($lines, '', 'Интересует:', ...$items);
+}
+if ($quiz) {
+    array_push($lines, '', 'Подбор света:', ...$quiz);
 }
 if ($comment !== '') {
     array_push($lines, '', "Комментарий: {$comment}");

@@ -1,6 +1,6 @@
 import { CaseCard } from "@/components/case-card"
 import { Markdown } from "@/components/markdown"
-import { PageHeading, PageShell } from "@/components/page-shell"
+import { PageHeading, PageSections, PageShell } from "@/components/page-shell"
 import { CASES, type CaseStudy, type PageContent } from "@/data/content"
 import type { Crumb } from "@/lib/seo"
 
@@ -17,6 +17,7 @@ export function OrdersPage({ page, crumbs }: { page: PageContent; crumbs: readon
           ))}
         </div>
       )}
+      <PageSections sections={page.sections} />
     </PageShell>
   )
 }

@@ -399,3 +399,14 @@ html.lenis body {
 .prose-cb a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
 .prose-cb img { border-radius: 0.5rem; }
 .prose-cb blockquote { border-left: 3px solid var(--border); padding-left: 1em; color: var(--muted-foreground); }
+
+@keyframes quiz-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

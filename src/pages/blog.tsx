@@ -1,5 +1,5 @@
 import { Markdown } from "@/components/markdown"
-import { PageHeading, PageShell } from "@/components/page-shell"
+import { PageHeading, PageSections, PageShell } from "@/components/page-shell"
 import { ARTICLES, articleHref, formatDate, type Article, type PageContent } from "@/data/content"
 import type { Crumb } from "@/lib/seo"
 
@@ -31,6 +31,7 @@ export function BlogPage({ page, crumbs }: { page: PageContent; crumbs: readonly
           ))}
         </div>
       )}
+      <PageSections sections={page.sections} />
     </PageShell>
   )
 }

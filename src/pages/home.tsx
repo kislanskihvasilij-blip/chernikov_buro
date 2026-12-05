@@ -7,6 +7,7 @@ import { Statement } from "@/components/sections/statement"
 // and these chunks start downloading as soon as the first render commits.
 const ScatterGallery = React.lazy(() => import("@/components/sections/scatter-gallery").then((m) => ({ default: m.ScatterGallery })))
 const Catalog = React.lazy(() => import("@/components/sections/catalog").then((m) => ({ default: m.Catalog })))
+const Quiz = React.lazy(() => import("@/components/sections/quiz").then((m) => ({ default: m.Quiz })))
 const OrdersTeaser = React.lazy(() => import("@/components/sections/orders-teaser").then((m) => ({ default: m.OrdersTeaser })))
 const LightDemo = React.lazy(() => import("@/components/sections/light-demo").then((m) => ({ default: m.LightDemo })))
 const Benefits = React.lazy(() => import("@/components/sections/benefits").then((m) => ({ default: m.Benefits })))
@@ -23,6 +24,7 @@ export default function HomePage() {
       <React.Suspense fallback={<div className="min-h-[100svh]" aria-hidden="true" />}>
         <ScatterGallery />
         <Catalog />
+        <Quiz />
         <OrdersTeaser />
         <LightDemo />
         <Benefits />

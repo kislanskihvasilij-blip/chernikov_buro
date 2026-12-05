@@ -1,4 +1,5 @@
 import { CONTACTS } from "@/data/site"
+import type { QuizAnswerLine } from "@/lib/quiz"
 import { asset, formatPrice } from "@/lib/utils"
 
 const LEAD_ENDPOINT = asset("api/lead.php")
@@ -16,6 +17,8 @@ export interface Lead {
   phone: string
   comment?: string
   items: readonly LeadLine[]
+  /** answers of the lighting quiz, in question order */
+  quiz?: readonly QuizAnswerLine[]
 }
 
 /** Digits only; accepts 8XXXXXXXXXX, 7XXXXXXXXXX, +7… and 10-digit local numbers. */
@@ -35,6 +38,10 @@ export function buildLeadMessage(lead: Lead): string {
     }
     const total = lead.items.reduce((sum, i) => sum + i.price * i.qty, 0)
     lines.push(`Итого по каталогу: ${formatPrice(total)}`)
+  }
+  if (lead.quiz?.length) {
+    lines.push("", "Подбор света:")
+    for (const { question, answer } of lead.quiz) lines.push(`• ${question} — ${answer}`)
   }
   if (lead.comment?.trim()) lines.push("", `Комментарий: ${lead.comment.trim()}`)
   return lines.join("\n")

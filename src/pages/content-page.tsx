@@ -10,7 +10,7 @@ export default function ContentPage({ page, crumbs }: { page: PageContent; crumb
       <PageHeading title={page.h1} intro={page.intro} />
       <div className="space-y-16 md:space-y-24">
         {page.sections.map((s, i) => (
-          <section key={s.heading} className="grid gap-8 md:grid-cols-2 md:items-center md:gap-14">
+          <section key={s.heading} className={s.image ? "grid gap-8 md:grid-cols-2 md:items-center md:gap-14" : "max-w-3xl"}>
             <div className={s.image && i % 2 === 1 ? "md:order-2" : undefined}>
               <h2 className="mb-4 text-[clamp(24px,2.6vw,36px)] leading-[1.1] font-medium tracking-[-0.03em]">{s.heading}</h2>
               <Markdown source={s.body} />

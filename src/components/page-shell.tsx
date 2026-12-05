@@ -1,5 +1,7 @@
 import * as React from "react"
 
+import { Markdown } from "@/components/markdown"
+import type { PageSection } from "@/data/content"
 import type { Crumb } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
@@ -54,4 +56,14 @@ export function PageHeading({ title, intro, className }: { title: string; intro?
       {intro && <p className="max-w-md text-[15px] leading-relaxed text-muted-foreground md:justify-self-end">{intro}</p>}
     </header>
   )
+}
+
+/** Text blocks below a page's main content: heading plus markdown. */
+export function PageSections({ sections }: { sections: readonly PageSection[] }) {
+  return sections.map((s) => (
+    <section key={s.heading} className="mt-20 max-w-3xl">
+      <h2 className="mb-4 text-[clamp(24px,2.6vw,36px)] leading-[1.1] font-medium tracking-[-0.03em]">{s.heading}</h2>
+      <Markdown source={s.body} />
+    </section>
+  ))
 }

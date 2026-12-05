@@ -1,6 +1,7 @@
 import * as React from "react"
 import { ArrowRight, RotateCcw } from "lucide-react"
 
+import { QuizCta } from "@/components/quiz-cta"
 import { Button } from "@/components/ui/button"
 import { GlowField, type LampBar } from "@/components/ui/glow-field"
 import { LiquidSculpture } from "@/components/ui/liquid-sculpture-hero"
@@ -114,7 +115,8 @@ export function Hero() {
             ]}
           />
           <div className={cn("mt-9 flex flex-wrap justify-center gap-3 transition-all delay-[900ms] duration-700", entered ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0")}>
-            <Button variant="ember" size="lg" onClick={() => scrollTo("#catalog-products")}>
+            <QuizCta />
+            <Button variant="night" size="lg" onClick={() => scrollTo("#catalog-products")}>
               Выбрать светильник <ArrowRight />
             </Button>
             <Button variant="night" size="lg" asChild>
