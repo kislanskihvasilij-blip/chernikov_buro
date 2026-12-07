@@ -28,6 +28,23 @@ export interface Article {
   draft: boolean
 }
 
+/** A short from the company's Dzen channel (content/videos.json). */
+export interface Video {
+  title: string
+  description: string
+  /** official Dzen player URL, goes into the iframe */
+  embed: string
+  /** page of the video on Dzen */
+  dzen: string
+  /** ISO date, YYYY-MM-DD */
+  date: string
+  /** ISO 8601 duration without the leading P, e.g. "T1M23S" */
+  duration: string
+  thumb: string
+  /** catalog slug, shows a "Смотреть в каталоге" link */
+  product?: string
+}
+
 export interface PageSection {
   heading: string
   /** markdown */
@@ -68,6 +85,20 @@ export const CASES: readonly CaseStudy[] = load<CaseStudy>(orderFiles)
   .sort((a, b) => a.order - b.order)
 
 export const ARTICLES: readonly Article[] = load<Article>(articleFiles).sort((a, b) => b.date.localeCompare(a.date))
+
+const videoFile = import.meta.glob<{ videos: Video[] }>("/content/videos.json", { eager: true, import: "default" })
+
+export const VIDEOS: readonly Video[] = (Object.values(videoFile)[0]?.videos ?? [])
+  .map((v) => stripNulls(v))
+  .sort((a, b) => b.date.localeCompare(a.date))
+
+export const DZEN_CHANNEL = "https://dzen.ru/id/6a6f828063038b47466d3706"
+
+/** "T1M23S" -> "1:23" */
+export function formatDuration(iso: string): string {
+  const m = /T(?:(\d+)M)?(?:(\d+)S)?/.exec(iso)
+  return `${Number(m?.[1] ?? 0)}:${String(Number(m?.[2] ?? 0)).padStart(2, "0")}`
+}
 
 export function getPage(name: string): PageContent {
   const raw = Object.entries(pageFiles).find(([file]) => slugOf(file) === name)?.[1]

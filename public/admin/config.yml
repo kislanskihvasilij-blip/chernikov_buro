@@ -99,6 +99,29 @@ collections:
       - { name: body, label: "Текст статьи", widget: markdown }
       - { name: draft, label: "Черновик (не публиковать на сайте)", widget: boolean, default: true }
 
+  - name: videos
+    label: Видео из Дзена
+    files:
+      - name: videos
+        label: Видео на странице «Блог»
+        file: content/videos.json
+        format: json
+        fields:
+          - name: videos
+            label: Видео
+            label_singular: Видео
+            widget: list
+            summary: "{{fields.date}} · {{fields.title}}"
+            fields:
+              - { name: title, label: "Название (до 60 символов)", widget: string }
+              - { name: description, label: "Описание (1–2 предложения)", widget: text }
+              - { name: embed, label: "Ссылка на плеер (https://dzen.ru/embed/…)", widget: string }
+              - { name: dzen, label: "Ссылка на видео в Дзене (https://dzen.ru/shorts/…)", widget: string }
+              - { name: date, label: "Дата публикации", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { name: duration, label: "Длительность в формате T41S или T1M23S (T + минуты M + секунды S)", widget: string, pattern: ['^T(\d+M)?(\d+S)?$', "Например T41S или T1M23S"] }
+              - { name: thumb, label: "Ссылка на превью (картинка с Дзена, лучше с суффиксом /scale_600)", widget: string }
+              - { name: product, label: "Адрес товара в каталоге (slug, например balans), если видео про него", widget: string, required: false }
+
   - name: pages
     label: Страницы
     files:

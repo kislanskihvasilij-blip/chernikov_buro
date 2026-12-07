@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { ARTICLES, CASES, articleHref, caseHref, getPage } from "@/data/content"
+import { ARTICLES, CASES, VIDEOS, articleHref, caseHref, getPage } from "@/data/content"
 import { PRODUCTS, photoCount, productHref, productImage, startPrice, type Product } from "@/data/products"
 import { SITE_NAME } from "@/data/site"
 import { absUrl, breadcrumbLd, clip, DESCRIPTION_MAX, fitTitle, organizationLd, type Crumb, type PageMeta } from "@/lib/seo"
@@ -36,6 +36,24 @@ const HOME: Crumb = { name: "Главная", path: "/" }
 function pageMeta(name: string, crumbs: readonly Crumb[]): PageMeta {
   const page = getPage(name)
   return { title: clip(page.title, 60), description: clip(page.description, DESCRIPTION_MAX), jsonLd: [breadcrumbLd(crumbs)] }
+}
+
+/** Blog meta plus one VideoObject per Dzen short shown on the page. */
+function blogMeta(crumbs: readonly Crumb[]): PageMeta {
+  const meta = pageMeta("blog", crumbs)
+  const videos = VIDEOS.map((v) => ({
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: v.title,
+    description: v.description,
+    thumbnailUrl: v.thumb,
+    uploadDate: v.date,
+    duration: `P${v.duration}`,
+    embedUrl: v.embed,
+    contentUrl: v.dzen,
+    url: v.dzen,
+  }))
+  return { ...meta, jsonLd: [...meta.jsonLd, ...videos] }
 }
 
 function productRoute(product: Product): RouteDef {
@@ -110,7 +128,7 @@ function buildRoutes(): RouteDef[] {
     { path: "/materialy/", element: <ContentPage page={getPage("materialy")} crumbs={materialsCrumbs} />, meta: pageMeta("materialy", materialsCrumbs) },
     { path: "/masterskaya/", element: <ContentPage page={getPage("masterskaya")} crumbs={workshopCrumbs} />, meta: pageMeta("masterskaya", workshopCrumbs) },
     { path: "/zakazy/", element: <OrdersPage page={getPage("zakazy")} crumbs={ordersCrumbs} />, meta: pageMeta("zakazy", ordersCrumbs) },
-    { path: "/blog/", element: <BlogPage page={getPage("blog")} crumbs={blogCrumbs} />, meta: pageMeta("blog", blogCrumbs) },
+    { path: "/blog/", element: <BlogPage page={getPage("blog")} crumbs={blogCrumbs} />, meta: blogMeta(blogCrumbs) },
     { path: "/kontakty/", element: <ContactsPage page={getPage("kontakty")} crumbs={contactsCrumbs} />, meta: pageMeta("kontakty", contactsCrumbs) },
     ...PRODUCTS.map(productRoute),
     ...CASES.map((item): RouteDef => {
