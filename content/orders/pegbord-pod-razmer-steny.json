@@ -7,8 +7,7 @@
   "images": [
     "/products/pegboard-1.webp",
     "/products/pegboard-2.webp",
-    "/products/pegboard-3.webp",
-    "/products/pegboard-4.webp"
+    "/products/pegboard-3.webp"
   ],
   "order": 20,
   "draft": false
