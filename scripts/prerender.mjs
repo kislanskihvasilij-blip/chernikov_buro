@@ -80,8 +80,7 @@ for (const route of routes) {
 }
 await writePage({ path: NOT_FOUND_PATH, meta: NOT_FOUND_META }, "404.html", null)
 
-// Yandex reads Host, Sitemap and sitemap URLs of an IDN domain in punycode; `new URL` converts it.
-// Pages themselves (canonical, og:url) use SITE_ORIGIN as written.
+// SITE_ORIGIN is already punycode (see src/data/site.ts); `new URL` keeps the sitemap safe if that ever changes.
 const asciiOrigin = new URL(SITE_ORIGIN).origin
 const urls = routes
   .map((r) => `  <url><loc>${asciiOrigin}${r.path}</loc>${r.lastmod ? `<lastmod>${r.lastmod}</lastmod>` : ""}</url>`)
@@ -90,7 +89,7 @@ await writeFile(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="U
 
 await writeFile(
   path.join(dist, "robots.txt"),
-  `User-agent: *\nDisallow: /admin/\nDisallow: /api/\n\nHost: ${asciiOrigin}\nSitemap: ${asciiOrigin}/sitemap.xml\n`
+  `User-agent: *\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ${asciiOrigin}/sitemap.xml\n`
 )
 
 await rm(ssrDir, { recursive: true, force: true })

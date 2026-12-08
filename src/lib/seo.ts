@@ -23,10 +23,12 @@ export const DEFAULT_IMAGE = "/og-image.jpg"
 
 export const absUrl = (path: string): string => `${SITE_ORIGIN}${path}`
 
-/** Cuts at a word boundary with an ellipsis so a snippet never exceeds `max`. */
+/** Ends after the last whole sentence that fits (if it keeps at least half), else at a word with an ellipsis. */
 export function clip(text: string, max: number): string {
   const flat = text.replace(/\s+/g, " ").trim()
   if (flat.length <= max) return flat
+  const lastStop = Math.max(...[". ", "! ", "? "].map((s) => flat.lastIndexOf(s, max - 1)))
+  if (lastStop >= max / 2) return flat.slice(0, lastStop + 1)
   return `${flat.slice(0, max - 1).replace(/\s+\S*$/, "")}…`
 }
 

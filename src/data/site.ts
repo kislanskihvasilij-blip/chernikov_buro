@@ -1,5 +1,6 @@
 /** The one place that names the site's address: canonical, og:url, JSON-LD and sitemap all derive from it. */
-export const SITE_ORIGIN = "https://черников-бюро.рф"
+// punycode (https://xn----btbblpmtkdmh8e2e.xn--p1ai), so canonical, og:url, JSON-LD and sitemap use the very same string
+export const SITE_ORIGIN = new URL("https://черников-бюро.рф").origin
 export const SITE_NAME = "Черников Бюро"
 
 export const CONTACTS = {

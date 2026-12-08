@@ -20,6 +20,11 @@ ErrorDocument 404 /404.html
 RewriteRule ^assets/ - [E=HASHED_ASSET:1]
 
 <IfModule mod_headers.c>
+  # basic hardening, same as vercel.json
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   Header set Cache-Control "public, max-age=31536000, immutable" env=HASHED_ASSET
   # the page must always be fetched fresh: an old copy points at script files that a new upload replaced
   <FilesMatch "\.html$">

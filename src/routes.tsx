@@ -61,15 +61,17 @@ function productRoute(product: Product): RouteDef {
   const crumbs = [HOME, section, { name: product.title, path: productHref(product.slug) }]
   const images = Array.from({ length: photoCount(product) }, (_, i) => absUrl(productImage(product.slug, i + 1, "lg")))
   const price = product.onRequest ? null : startPrice(product)
+  // "Индивидуальный пегборд" already names its type: don't print "пегборд" twice
+  const named = product.title.toLowerCase().includes(product.type.toLowerCase())
   const description = clip(
-    `${product.type} ${product.title} от мастерской «${SITE_NAME}», Краснодар. ${product.description}${product.onRequest ? " Стоимость уточняйте." : ""}`,
+    `${named ? product.title : `${product.type} ${product.title}`} от мастерской «${SITE_NAME}», Краснодар. ${product.description}${product.onRequest ? " Стоимость уточняйте." : ""}`,
     DESCRIPTION_MAX
   )
   return {
     path: productHref(product.slug),
     element: <ProductPage product={product} crumbs={crumbs} />,
     meta: {
-      title: fitTitle(`${product.title} — ${product.type.toLowerCase()} | ${SITE_NAME}`, `${product.title} | ${SITE_NAME}`),
+      title: named ? fitTitle(`${product.title} | ${SITE_NAME}`) : fitTitle(`${product.title} — ${product.type.toLowerCase()} | ${SITE_NAME}`, `${product.title} | ${SITE_NAME}`),
       description,
       image: productImage(product.slug, 1, "lg"),
       jsonLd: [
@@ -109,7 +111,7 @@ function buildRoutes(): RouteDef[] {
       element: <HomePage />,
       meta: {
         title: `${SITE_NAME} — светильники и мебель из дерева, Краснодар`,
-        description: "Потолочные светильники из шпона дуба и фанеры и мебель собственного производства. Яркость, теплота света и Алиса. Краснодар.",
+        description: "Потолочные светильники из шпона дуба и фанеры с регулировкой яркости и теплоты света, управление с пульта и через Алису. Мебель из фанеры. Краснодар.",
         preload: "/hero/lamp-cutout.webp",
         jsonLd: [organizationLd()],
       },

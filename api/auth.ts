@@ -11,7 +11,8 @@ export function GET(): Response {
   // no redirect_uri: GitHub uses the callback URL registered in the OAuth App
   const authorize = new URL("https://github.com/login/oauth/authorize")
   authorize.searchParams.set("client_id", clientId)
-  authorize.searchParams.set("scope", "repo,user")
+  // Decap only needs repository access; the extra "user" scope would allow editing the owner's GitHub profile
+  authorize.searchParams.set("scope", "repo")
   authorize.searchParams.set("state", state)
 
   return new Response(null, {

@@ -10,3 +10,12 @@ dist
 # full-size originals downloaded from the live store; the site uses public/products/*.webp
 source-photos/
 dist-ssr
+
+# local-only: secrets, upload packages, agent tooling
+.env
+.env.*
+!.env.example
+release/
+.claude/
+.claude-flow/
+__pycache__/
