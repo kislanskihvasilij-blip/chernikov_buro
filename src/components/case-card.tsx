@@ -8,6 +8,7 @@ export function CaseCard({ item, index }: { item: CaseStudy; index: number }) {
       {item.images[0] ? (
         <PhotoReveal
           src={item.images[0]}
+          hoverSrc={item.images[1]}
           alt={item.title}
           delay={(index % 3) * 90}
           className="aspect-[4/3] rounded-lg"
