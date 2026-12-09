@@ -7,6 +7,7 @@ import { SITE_ORIGIN } from "./data/site"
 import type { PageMeta } from "./lib/seo"
 
 export { SITE_ORIGIN, NOT_FOUND_PATH }
+export { buildYml } from "./lib/yml"
 
 export const NOT_FOUND_META: PageMeta = {
   title: "Страница не найдена — Черников Бюро",

@@ -10,7 +10,7 @@ const dist = path.join(root, "dist")
 const ssrDir = path.join(root, "dist-ssr")
 
 const server = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href)
-const { SITE_ORIGIN, NOT_FOUND_PATH, NOT_FOUND_META, listRoutes, renderPage } = server
+const { SITE_ORIGIN, NOT_FOUND_PATH, NOT_FOUND_META, listRoutes, renderPage, buildYml } = server
 
 const TITLE_MAX = 60
 const DESCRIPTION_MAX = 160
@@ -92,10 +92,12 @@ await writeFile(
   `User-agent: *\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ${asciiOrigin}/sitemap.xml\n`
 )
 
+await writeFile(path.join(dist, "yml.xml"), buildYml())
+
 await rm(ssrDir, { recursive: true, force: true })
 
 if (problems.length) {
   console.error(`prerender: ${problems.length} problem(s):\n  ${problems.join("\n  ")}`)
   process.exit(1)
 }
-console.log(`prerender: ${routes.length} pages + 404.html, sitemap.xml, robots.txt`)
+console.log(`prerender: ${routes.length} pages + 404.html, sitemap.xml, robots.txt, yml.xml`)
